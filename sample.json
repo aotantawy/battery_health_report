@@ -1,0 +1,9 @@
+{
+  "vehicle_id": "123456789",
+  "timestamp": "2025-09-18T10:30:00Z",
+  "cell_voltages": [3.71, 3.7, 3.69, 3.55],
+  "cell_temperatures": [27, 28, 26, 47],
+  "charge_cycles": 322,
+  "capacity_full_charge_kwh": 62.5,
+  "capacity_nominal_kwh": 70.0
+}
