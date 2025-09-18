@@ -1,14 +1,10 @@
 #!/usr/bin/env python3
-"""
-Main entry point for the battery health report system.
-
-This module analyzes battery health from the sample.json file.
-"""
-
 import sys
 from pathlib import Path
-
 from analyzer import BatteryHealthAnalyzer
+from anomaly_detector import AnomalyDetector
+from config import BatteryThresholds
+from data_loader import BatteryDataLoader
 from report_formatter import ReportFormatter
 
 
@@ -20,13 +16,14 @@ def main():
             print(f"Error: Sample file '{sample_path}' not found.")
             sys.exit(1)
         
-        analyzer = BatteryHealthAnalyzer()
+        data_loader = BatteryDataLoader()
+        thresholds = BatteryThresholds()
+        anomaly_detector = AnomalyDetector(thresholds)
+        analyzer = BatteryHealthAnalyzer(anomaly_detector)
         formatter = ReportFormatter()
         
-        battery_data = analyzer.load_data_from_json(sample_path)
-        
+        battery_data = data_loader.load_from_json(sample_path)
         report = analyzer.analyze_battery_health(battery_data)
-        
         print("\n" + formatter.format_report(report))
             
     except Exception as e:

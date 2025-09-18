@@ -1,9 +1,3 @@
-"""
-Report formatting module for battery health analysis.
-
-This module handles the formatting and presentation of battery health reports.
-"""
-
 from models import BatteryHealthReport
 
 
@@ -23,9 +17,9 @@ class ReportFormatter:
         output.append("")
         
         output.append("CELL ANALYSIS:")
-        output.append(f"  Number of cells monitored: {report.cell_analysis['cell_count']}")
-        output.append(f"  Voltage range: {report.cell_analysis['voltage_stats']['min']:.2f}V - {report.cell_analysis['voltage_stats']['max']:.2f}V")
-        output.append(f"  Temperature range: {report.cell_analysis['temperature_stats']['min']:.1f}°C - {report.cell_analysis['temperature_stats']['max']:.1f}°C")
+        output.append(f"  Number of cells monitored: {report.cell_analysis.cell_count}")
+        output.append(f"  Voltage range: {report.cell_analysis.voltage_stats.min:.2f}V - {report.cell_analysis.voltage_stats.max:.2f}V")
+        output.append(f"  Temperature range: {report.cell_analysis.temperature_stats.min:.1f}°C - {report.cell_analysis.temperature_stats.max:.1f}°C")
         output.append("")
         
         output.append("ANOMALIES DETECTED:")
