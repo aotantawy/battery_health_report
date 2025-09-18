@@ -5,7 +5,7 @@ This module contains the data classes used throughout the battery health system.
 """
 
 from dataclasses import dataclass
-from typing import Dict, List
+from typing import Any, Dict, List
 
 
 @dataclass
@@ -28,6 +28,6 @@ class BatteryHealthReport:
     state_of_health_percent: float
     charge_cycles: int
     anomalies: List[str]
-    cell_analysis: Dict[str, any]
+    cell_analysis: Dict[str, Any]
 
 
